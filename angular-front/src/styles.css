@@ -1,0 +1,141 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.min.css";
+
+:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f6f7fb;
+  color: #17243b;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.page-heading h1 {
+  margin: 0.15rem 0 0.4rem;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #65789e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.panel {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e8ebf0;
+  border-radius: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0.25rem 1.1rem rgb(28 43 70 / 4%);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-heading h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.panel-heading p {
+  margin: 0;
+  color: #7a8494;
+  font-size: 0.85rem;
+}
+
+.panel-icon {
+  color: #3156a5;
+  font-size: 1.4rem;
+}
+
+.status-message {
+  display: flex;
+  min-height: 8rem;
+  align-items: center;
+  justify-content: center;
+  color: #697386;
+}
+
+.empty-state {
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #7a8494;
+}
+
+.empty-state i {
+  margin-bottom: 0.6rem;
+  color: #aab4c4;
+  font-size: 2rem;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+.table thead th {
+  color: #7a8494;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-label {
+  color: #38465c;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 2.75rem;
+  border-color: #dfe4ec;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #7190d0;
+  box-shadow: 0 0 0 0.2rem rgb(49 86 165 / 12%);
+}
+
+.btn-primary {
+  --bs-btn-bg: #3156a5;
+  --bs-btn-border-color: #3156a5;
+  --bs-btn-hover-bg: #28498e;
+  --bs-btn-hover-border-color: #28498e;
+}
+
+@media (max-width: 575.98px) {
+  .app-content {
+    padding-top: 1.5rem;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+}

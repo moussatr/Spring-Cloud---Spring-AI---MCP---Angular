@@ -1,0 +1,44 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ASSISTANCE</p>
+    <h1>Assistant bancaire</h1>
+    <p class="text-secondary mb-0">Posez vos questions à l’assistant connecté aux services bancaires.</p>
+  </div>
+</section>
+
+<section class="panel chat-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Conversation</h2>
+      <p>La conversation est conservée pendant cette session de navigateur.</p>
+    </div>
+    <span class="chat-status"><span></span> Assistant</span>
+  </div>
+
+  <div class="messages" aria-live="polite" aria-relevant="additions">
+    @for (message of messages; track $index) {
+      <div class="message-row" [class.from-user]="message.author === 'user'">
+        @if (message.author === 'assistant') {
+          <span class="message-avatar"><i class="bi bi-stars" aria-hidden="true"></i></span>
+        }
+        <p class="message-bubble">{{ message.text }}</p>
+      </div>
+    }
+    @if (sending) {
+      <div class="message-row" role="status">
+        <span class="message-avatar"><i class="bi bi-stars" aria-hidden="true"></i></span>
+        <p class="message-bubble typing">L’assistant rédige une réponse…</p>
+      </div>
+    }
+  </div>
+
+  <form class="chat-form" (ngSubmit)="sendMessage()">
+    <label class="visually-hidden" for="chat-message">Votre message</label>
+    <input id="chat-message" class="form-control" type="text" autocomplete="off"
+           placeholder="Écrivez votre message…" [formControl]="messageControl">
+    <button class="btn btn-primary" type="submit" [disabled]="sending || !messageControl.value.trim()">
+      <span class="d-none d-sm-inline me-2">Envoyer</span>
+      <i class="bi bi-send" aria-hidden="true"></i>
+    </button>
+  </form>
+</section>

@@ -1,0 +1,11 @@
+.customer-avatar {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efff;
+  color: #3156a5;
+  font-weight: 700;
+}

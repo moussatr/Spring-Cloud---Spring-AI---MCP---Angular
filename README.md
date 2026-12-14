@@ -1,8 +1,6 @@
 # Partie 2 — Microservices bancaires avec Spring Cloud, Spring AI et MCP
 
-Cette démonstration explore l’intégration d’un chatbot bancaire intelligent dans une architecture microservices. Spring Cloud assure la découverte des services avec Eureka et le routage avec Spring Cloud Gateway. Spring AI utilise un modèle Ollama local et le protocole MCP pour permettre au chatbot d’interroger les services clients et comptes bancaires en langage naturel. Des connecteurs optionnels permettent aussi d’utiliser le chatbot depuis Discord et Telegram.
-
-Le dépôt contient les services backend Java/Spring. Il ne contient pas actuellement d’application Angular.
+Cette démonstration explore l’intégration d’un chatbot bancaire intelligent dans une architecture microservices. Spring Cloud assure la découverte des services avec Eureka et le routage avec Spring Cloud Gateway. Spring AI utilise un modèle Ollama local et le protocole MCP pour permettre au chatbot d’interroger les services clients et comptes bancaires en langage naturel. Des connecteurs optionnels permettent aussi d’utiliser le chatbot depuis Discord et Telegram. L’application Angular permet de gérer les clients et les comptes, et d’échanger avec l’assistant bancaire.
 
 ## Architecture
 
@@ -13,6 +11,7 @@ Le dépôt contient les services backend Java/Spring. Il ne contient pas actuell
 | `ebank-service` | Gestion des comptes bancaires | `8057` |
 | `gateway-service` | Passerelle API avec routes découvertes via Eureka | `9999` |
 | `ebank-chatbot` | Chatbot Spring AI, client MCP et intégrations Discord/Telegram | `8058` |
+| `angular-front` | Interface de gestion bancaire et chat | `4200` |
 
 Chaque service dispose de son propre `pom.xml` et se lance indépendamment. `customer-service` et `ebank-service` exposent leurs outils MCP sur `/mcp`; le chatbot s’y connecte pour consulter et gérer les données bancaires. Les bases H2 sont en mémoire : leurs données sont réinitialisées au redémarrage. Au démarrage, `customer-service` insère des clients de démonstration et `ebank-service` crée des comptes de démonstration.
 
@@ -60,6 +59,21 @@ L’ordre recommandé est : Eureka, `customer-service`, `ebank-service`, `gatewa
 Interface Eureka : <http://localhost:8761>
 
 La passerelle crée ses routes à partir des services enregistrés dans Eureka. Par défaut, elles utilisent l’identifiant du service comme préfixe, par exemple `/CUSTOMER-SERVICE/customers` et `/EBANK-SERVICE/accounts`.
+
+### Interface Angular
+
+Lancer l’application après avoir démarré les services backend et la passerelle :
+
+```bash
+cd angular-front && npm install && npm start
+```
+
+Ouvrir <http://localhost:4200>. L’interface propose la consultation et la création de clients et de comptes, ainsi qu’un chat avec l’assistant bancaire. Le chat requiert également le démarrage du chatbot et d’Ollama. Pour compiler et tester l’application :
+
+```bash
+cd angular-front && npm run build
+cd angular-front && npm test -- --watch=false
+```
 
 ## Chatbot et outils MCP
 

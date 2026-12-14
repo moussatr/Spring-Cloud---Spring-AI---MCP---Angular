@@ -1,0 +1,36 @@
+<header class="app-header">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand" routerLink="/accounts" aria-label="eBank, accueil">
+      <span class="brand-mark"><i class="bi bi-bank2" aria-hidden="true"></i></span>
+      <span>eBank<span class="brand-accent">.</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+            aria-controls="mainNavigation" aria-expanded="false" aria-label="Afficher le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <ul class="navbar-nav ms-lg-5">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/accounts" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Comptes
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/customers" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="bi bi-people me-2" aria-hidden="true"></i>Clients
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/chat" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Assistant IA
+          </a>
+        </li>
+      </ul>
+      <span class="environment-label ms-lg-auto"><span></span>Environnement de démonstration</span>
+    </div>
+  </nav>
+</header>
+
+<main class="container app-content">
+  <router-outlet></router-outlet>
+</main>

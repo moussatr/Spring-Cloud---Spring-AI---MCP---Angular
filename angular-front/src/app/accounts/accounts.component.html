@@ -1,0 +1,115 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">GESTION BANCAIRE</p>
+    <h1>Comptes</h1>
+    <p class="text-secondary mb-0">Consultez les comptes et créez-en un pour un client existant.</p>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-8">
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Comptes bancaires</h2>
+          <p>Les données sont récupérées depuis le service bancaire.</p>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" type="button" (click)="reload()">
+          <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Actualiser
+        </button>
+      </div>
+
+      @if (accounts$ | async; as state) {
+        @if (state.loading) {
+          <div class="status-message" role="status">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Chargement des comptes…
+          </div>
+        } @else if (state.errorMessage) {
+          <div class="alert alert-danger mb-0" role="alert">{{ state.errorMessage }}</div>
+        } @else if (state.accounts.length === 0) {
+          <div class="empty-state">
+            <i class="bi bi-wallet2" aria-hidden="true"></i>
+            <p>Aucun compte à afficher.</p>
+          </div>
+        } @else {
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Compte</th>
+                  <th>Type</th>
+                  <th>Solde</th>
+                  <th>Client</th>
+                  <th>Créé le</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (account of state.accounts; track account.id) {
+                  <tr>
+                    <td><span class="account-id">{{ account.id }}</span></td>
+                    <td><span class="badge text-bg-light">{{ account.type }}</span></td>
+                    <td class="fw-semibold">{{ account.balance | currency:'EUR':'symbol':'1.2-2' }}</td>
+                    <td>#{{ account.customerId }}</td>
+                    <td>{{ account.createdAt | date:'dd/MM/yyyy' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    </section>
+  </div>
+
+  <div class="col-12 col-xl-4">
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Nouveau compte</h2>
+          <p>Le client doit déjà exister.</p>
+        </div>
+        <i class="bi bi-plus-circle panel-icon" aria-hidden="true"></i>
+      </div>
+
+      @if (successMessage) {
+        <div class="alert alert-success" role="status">{{ successMessage }}</div>
+      }
+      @if (formError) {
+        <div class="alert alert-danger" role="alert">{{ formError }}</div>
+      }
+
+      <form [formGroup]="accountForm" (ngSubmit)="submitAccount()" novalidate>
+        <div class="mb-3">
+          <label for="account-type" class="form-label">Type de compte</label>
+          <select id="account-type" class="form-select" formControlName="type">
+            <option value="CURRENT-ACCOUNT">Compte courant</option>
+            <option value="SAVING-ACCOUNT">Compte épargne</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="account-balance" class="form-label">Solde initial (€)</label>
+          <input id="account-balance" class="form-control" type="number" min="0" step="0.01"
+                 formControlName="balance">
+          @if (accountForm.controls.balance.touched && accountForm.controls.balance.invalid) {
+            <small class="text-danger">Le solde doit être positif ou nul.</small>
+          }
+        </div>
+        <div class="mb-4">
+          <label for="customer-id" class="form-label">Identifiant client</label>
+          <input id="customer-id" class="form-control" type="number" min="1" step="1"
+                 formControlName="customerId">
+          @if (accountForm.controls.customerId.touched && accountForm.controls.customerId.invalid) {
+            <small class="text-danger">Saisissez un identifiant client valide.</small>
+          }
+        </div>
+        <button class="btn btn-primary w-100" type="submit" [disabled]="creating">
+          @if (creating) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Création…
+          } @else {
+            <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Créer le compte
+          }
+        </button>
+      </form>
+    </section>
+</div>

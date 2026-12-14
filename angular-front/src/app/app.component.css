@@ -1,0 +1,71 @@
+.app-header {
+  background: #fff;
+  border-bottom: 1px solid #e8ebf0;
+}
+
+.navbar {
+  min-height: 4.5rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #17243b;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.navbar-brand:hover {
+  color: #17243b;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #3156a5;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.brand-accent {
+  color: #3156a5;
+}
+
+.navbar-nav {
+  gap: 0.4rem;
+}
+
+.nav-link {
+  border-radius: 0.5rem;
+  color: #53606e;
+  font-weight: 550;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #eef2fc;
+  color: #3156a5;
+}
+
+.environment-label {
+  color: #697386;
+  font-size: 0.8rem;
+}
+
+.environment-label span {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: #e6a23c;
+}
+
+.app-content {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
