@@ -1,4 +1,4 @@
-# Partie 2 — Microservices bancaires avec Spring Cloud, Spring AI et MCP
+# Microservices bancaires avec Spring Cloud, Spring AI et MCP
 
 Cette démonstration explore l’intégration d’un chatbot bancaire intelligent dans une architecture microservices. Spring Cloud assure la découverte des services avec Eureka et le routage avec Spring Cloud Gateway. Spring AI utilise un modèle Ollama local et le protocole MCP pour permettre au chatbot d’interroger les services clients et comptes bancaires en langage naturel. Des connecteurs optionnels permettent aussi d’utiliser le chatbot depuis Discord et Telegram. L’application Angular permet de gérer les clients et les comptes, et d’échanger avec l’assistant bancaire.
 
